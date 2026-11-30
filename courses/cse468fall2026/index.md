@@ -31,6 +31,7 @@
 - [Web security, authentication, exploits](websecauth.pdf)
 - [Network Intrusion Detection Systems and NIDS evasion](nidsintro.pdf)
 - [Malware](malware.pdf)
+- [Quantum computers, post-quantum crypto, quantum networks](quantum.pdf)
 
 
 # Homework assignments
