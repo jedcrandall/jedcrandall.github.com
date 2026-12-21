@@ -10,7 +10,7 @@
 
 # Syllabus
 
-- The syllabus is [here](https://jedcrandall.github.io/courses/cse468spring2026/syllabus.pdf).
+- The syllabus is [here](https://jedcrandall.github.io/courses/cse468spring2027/syllabus.pdf).
 
 # Slides
 
