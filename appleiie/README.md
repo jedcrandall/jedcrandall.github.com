@@ -2,25 +2,28 @@
 
 A beige Apple //e, green CRT and two Disk II drives on an '80s neon workbench. Drag local images or website disks onto the computer or either drive. Working disks keep their writes when ejected or reset. **Download copy** saves a working disk to your computer for later.
 
-This release adds an on/off power switch, clickable modifier keys, a pop-up
-paddle, darker aged plastic in Chainsmoker mode, larger cheat-sheet text, and a
-local publishing helper. The slot-4 Z80 SoftCard, editable Markdown notes behind
-the rainbow Apple, credits, hosted-disk shelf, green/color monitor switch, and
-rubbery drive calibration clacks remain available.
+Version 0.5.0 confines publishing to the chosen destination, supplies UTF-8 text
+license notices for Jekyll websites, and gives Chainsmoker mode a subtler yellowed
+cream finish. The on/off power switch, clickable modifiers, pop-up paddle,
+slot-4 Z80 SoftCard, editable Markdown notes behind the rainbow Apple, credits,
+hosted-disk shelf, green/color monitor switch, and drive calibration clacks
+remain available.
 
 **Hosting:** the built app is entirely static, including CP/M, sound and working
 disk downloads. See [GITHUB-PAGES.md](GITHUB-PAGES.md) for exact copy and publishing
 commands. The optional Python HTTP server is only a local preview.
 
-**Verified:** 203 unit and integration tests, all 15 native hardware checks, a real CP/M 2.20B
-boot with `DIR` and `STAT.COM`, native off/on and paddle input, and the notes quine running in the real Applesoft ROM. Hardware
-checks ran in Node with DOM/canvas surfaces stubbed. The production webpack
-build and interactive browser checks still need to run locally; see
-[VALIDATION.md](VALIDATION.md) for scope and exact source versions.
+See [VALIDATION.md](VALIDATION.md) for the current test counts, native hardware
+results, and exact source versions. Native checks use the real CPU and disk cores
+with DOM/canvas surfaces supplied by a Node harness. The production webpack
+build and interactive browser checks still need to run locally.
 
 ## Build on Linux
 
 Requirements: Python 3.10+, Git, Node.js 20 or later, npm, and Internet access for the first build. There is no server application to install on your website.
+Run the publishing helper on Linux or another supported POSIX system; it reports
+an error on platforms that cannot safely anchor its directory writes, including
+Windows.
 
 ```sh
 python3 build.py
@@ -33,20 +36,24 @@ python3 publish.py
 ```
 
 At the prompt, type a directory such as
-`/home/jedi/gitrepos/jedcrandall.github.io/appleii`. Press **Tab** to complete
+`/home/jedi/gitrepos/jedcrandall.github.com/appleiie`. Press **Tab** to complete
 directory names, including paths with spaces. Missing destination directories
 are created. Existing files prompt for **yes**, **skip**, **yes to all**, or
 **quit**; pressing Enter skips that file. The helper copies all of `site/`'s
 contents, including hidden files, notes, disks, bundles, and workers, directly
-into the chosen directory and leaves unrelated files there alone. It reports
-how many files it copied, overwrote, or skipped. It works offline and does not
+into the displayed destination. App files are never also copied into its parent
+or sibling directories. It leaves unrelated files there alone. On upgrades,
+it offers to remove obsolete generated Markdown license notices after their
+replacement text notices have been copied; **yes to all** also approves those
+announced removals. It reports copied, overwritten, skipped, and removed counts.
+It works offline and does not
 commit or push your website repository. Review and publish your Git changes as
 usual; [GITHUB-PAGES.md](GITHUB-PAGES.md) includes the commands.
 
 You can also supply the directory as an argument:
 
 ```sh
-python3 publish.py /home/jedi/gitrepos/jedcrandall.github.io/appleii
+python3 publish.py /home/jedi/gitrepos/jedcrandall.github.com/appleiie
 ```
 
 Dependency installation disables automatic npm lifecycle hooks, restores complete
@@ -148,6 +155,11 @@ You can remove `core-selftest.html`, `dist/core-selftest.js`, and its source map
 
 Rebuilding refreshes the interface and runtime files in `site/`, preserves existing disk images, and regenerates their catalog.
 
+License notices are published as UTF-8 `.txt` files, with their text preserved,
+so an existing Jekyll website treats them as static files. Keep its root Jekyll
+configuration; there is no need to add a repository-root `.nojekyll` for this
+app. The included file belongs inside the app's own published directory.
+
 The generated catalog has this shape:
 
 ```json
@@ -174,7 +186,7 @@ All catalog images must be inside the page's directory or its subdirectories on 
 | Power switch | Turn the computer off or on; switching on starts with fresh RAM and keeps working disks |
 | Clickable modifier keys | Latch Ctrl, Shift, Open Apple, or Closed Apple; click again to release |
 | Paddle icon | Open a mouse, touch, or keyboard paddle controller |
-| Chainsmoker mode | Darken the plastic shell; the checkbox is below Disk drive sounds |
+| Chainsmoker mode | Add subtle yellowing to the cream plastic; the checkbox is below Disk drive sounds |
 | Eject | Move the current working disk back to the shelf without losing its changes |
 | Clone | Make an independent copy of the disk's current contents, including mounted writes |
 | Restore original | After ejecting, discard the disk's changes and use its source bytes |
@@ -192,6 +204,13 @@ typed and pasted text. Paste uses the emulated keyboard latch. The CRT defaults
 to green phosphor, with color available in the display selector.
 
 A blank `.dsk` is an uninitialized sector image: use disk software inside the Apple II to initialize it. It is not automatically bootable.
+
+Inserting a disk does not issue a reset, change power, or resume a paused
+machine. A powered-on Apple IIe whose boot ROM is already waiting for a disk may
+boot when one is inserted, as the original hardware does. This behavior remains
+unchanged. For a deliberate cold start, switch power off, insert the disk, then
+switch power on. Use Ctrl–Open Apple–Reset to ask the ROM to boot again while
+retaining RAM.
 
 ## CP/M
 
@@ -302,6 +321,6 @@ the hardware self-test separately.
 
 **Created by ChatGPT. Producer and Director Jedidiah Crandall.**
 
-The wrapper code and original test fixture are provided under the included MIT license. [apple2js by Will Scullin](https://github.com/whscullin/apple2js), its CPU library, and its shader library retain their respective licenses. [Z80.js by Molly Howell and contributors](https://github.com/DrGoldfire/Z80.js) supplies the Z80 CPU under MIT. The build collects their notices in `dist/THIRD_PARTY_LICENSES.txt` and `dist/third-party/`, and records source provenance in `dist/build-info.json`.
+The wrapper code and original test fixture are provided under the included MIT license. [apple2js by Will Scullin](https://github.com/whscullin/apple2js), its CPU library, and its shader library retain their respective licenses. [Z80.js by Molly Howell and contributors](https://github.com/DrGoldfire/Z80.js) supplies the Z80 CPU under MIT. The build collects their notices as UTF-8 text in `dist/THIRD_PARTY_LICENSES.txt` and `dist/third-party/`, and records source provenance in `dist/build-info.json`.
 
 Firmware and character ROM data imported by upstream, and any disks you add, have their own rights and provenance. The wrapper's MIT license does not relicense them. This source archive includes no Apple firmware, commercial disk collection, or virus collection.

@@ -1,5 +1,41 @@
 # Validation record
 
+## Version 0.5.0 — December 26, 2026
+
+Passed **146 Node tests and 76 Python tests** (222 total). The optional native
+Z80 module was enabled; no Node tests were skipped.
+
+Publishing tests exercise actual CLI copies for absolute, relative, and
+trailing-slash destinations. Parent, sibling, and hidden files outside the
+selected directory stay unchanged. Destination symlinks, escaping paths and
+link-replacement races are rejected. Copies and temporary files are anchored
+with POSIX directory handles. Overwrite/skip/yes-to-all/quit behavior remains
+covered. The publisher requires supported POSIX operations, including those
+available on Linux.
+
+The GitHub Pages failure was traced to the published Z80 Markdown license in
+Windows-1252. Its bytes were reconstructed and verified against the repository's
+Git blob identity. A local migration run fed those exact bytes through the new
+notice builder and publisher: the complete legal text survived as UTF-8 plain
+text, its combined notice matched, the obsolete Markdown copy was removed after
+replacement, and parent/sibling website contents stayed byte-identical.
+Unit regressions also cover BOM-marked Unicode, invalid encodings, binary/NUL
+notices, and colliding source notice names. No notices are silently discarded
+or decoded with replacement characters.
+
+Seven app-flow tests cover file-picker, disk shelf, website and drag-and-drop
+insertion paths. Insertion does not explicitly request power, reset, reboot, or
+an unintended resume. Normal native boot-ROM polling remains unchanged, as
+requested after the user's clarification. The runtime emulation, mounting,
+keyboard and power modules are byte-identical to version 0.4.0.
+
+Chainsmoker colors are lighter, with a yellowed cream finish. Interactive visual
+verification remains pending because this workspace has no working Chromium.
+The production webpack build and a live Pages deployment were not run for this
+revision. Rebuild locally, publish, approve removal of the obsolete generated
+Markdown notice, then commit and push the website changes. The earlier native
+hardware results below describe the unchanged emulator integration.
+
 ## Version 0.4.0 — December 26, 2026
 
 Passed **139 Node tests and 64 Python tests**. The optional downloaded-Z80 test

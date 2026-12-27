@@ -66,6 +66,9 @@ runtime cheat-sheet asset into an HTML page.
 
 ## Copy the build into your website checkout
 
+The publishing helper runs on Linux or another supported POSIX system. Windows
+is not supported by its directory-write protections.
+
 After the build succeeds, run:
 
 ```bash
@@ -75,26 +78,34 @@ python3 publish.py
 At the prompt, enter the directory where the app should appear. For example:
 
 ```text
-/home/jedi/gitrepos/jedcrandall.github.io/appleii
+/home/jedi/gitrepos/jedcrandall.github.com/appleiie
 ```
 
 Press **Tab** to complete directory names as you type. Paths containing spaces
 work without adding quotes at the prompt. The helper creates missing
 directories and copies **the contents of `site/`** into that exact directory,
-including notes, disks, `.nojekyll`, bundles, workers, and license notices. It
-does not create an extra `site/` directory.
+including notes, disks, `.nojekyll`, bundles, workers, and license notices. Read
+the displayed destination before choosing overwrite options. All app files go
+under that exact directory; no app copies are written into its parent or sibling
+directories. It does not create an extra `site/` directory.
 
 Before replacing an existing file, choose **y** for that file, **n** or Enter to
 skip it, **a** for yes to all remaining replacements, or **q** to stop. Files
 already copied remain if you stop. The final receipt shows the destination and
-counts of copied, overwritten, and skipped files. Files unrelated to the build
-are left in place. To remove a previously published disk, remove its old file
-from the website checkout as well as the project; the helper does not delete it.
+counts of copied, overwritten, skipped, and removed files.
+
+When upgrading an older build, the helper announces obsolete generated Markdown
+license notices such as `dist/third-party/z80js-LICENSE.md`. After copying their
+UTF-8 `.txt` replacements, it offers to remove those old generated notices.
+**a / yes to all** also approves the announced removals. All license text remains
+in the replacement and combined notice. Files unrelated to the build are left
+in place. To remove a previously published disk, remove its old file from the
+website checkout as well as the project; the helper does not delete it.
 
 You can provide the destination directly on later runs:
 
 ```bash
-python3 publish.py /home/jedi/gitrepos/jedcrandall.github.io/appleii
+python3 publish.py /home/jedi/gitrepos/jedcrandall.github.com/appleiie
 ```
 
 This is a local file copy. It uses no network connection, does not start a web
@@ -103,17 +114,19 @@ server, and does not commit or push Git changes.
 For the example above, commit the copied files and push your website repository:
 
 ```bash
-git -C /home/jedi/gitrepos/jedcrandall.github.io status --short
-git -C /home/jedi/gitrepos/jedcrandall.github.io add -- appleii
-git -C /home/jedi/gitrepos/jedcrandall.github.io diff --cached --stat
-git -C /home/jedi/gitrepos/jedcrandall.github.io commit -m "Update Apple IIe disk lab"
-git -C /home/jedi/gitrepos/jedcrandall.github.io push
+git -C /home/jedi/gitrepos/jedcrandall.github.com status --short
+git -C /home/jedi/gitrepos/jedcrandall.github.com add -A -- appleiie
+git -C /home/jedi/gitrepos/jedcrandall.github.com diff --cached --stat
+git -C /home/jedi/gitrepos/jedcrandall.github.com commit -m "Update Apple IIe disk lab"
+git -C /home/jedi/gitrepos/jedcrandall.github.com push
 ```
 
-Review the staged diff before committing, especially if the repository already
-had staged changes. If your existing Pages setting serves the repository root,
-the app will be at `https://jedcrandall.github.io/appleii/`. Your current Pages
-settings can stay as they are.
+`git add -A -- appleiie` stages the copied files and the removal of legacy
+generated license notices within the app directory. Review the staged diff
+before committing, especially if the repository already had staged changes.
+If your existing Pages setting serves the repository root, the app is under
+`appleiie/` on your existing Pages URL. Your current Pages settings can stay as
+they are.
 
 ## Manual copy alternative
 
@@ -142,6 +155,12 @@ core-selftest.html    optional hardware verification page
 Copy an `assets/` directory too if the build produces one. The rule is to copy
 the complete generated directory; do not pick individual JavaScript files.
 
+For an upgrade made by manual copy, remove the old generated
+`dist/third-party/z80js-LICENSE.md` only after its new `.txt` replacement has been
+copied. Otherwise Jekyll may still attempt to render the old Markdown file. The
+publisher above handles this migration with a prompt. Preserve all replacement
+and combined license notices.
+
 Do **not** copy the surrounding `site` directory itself unless you want `/site/`
 in the final URL. Do not publish the source `src/`, `tools/`, `tests/`,
 `node_modules/`, or `.build-cache/`. `dist/` must remain a subdirectory of the
@@ -159,7 +178,7 @@ pages_subdir="apple2"
 mkdir -p "$pages_repo/$pages_subdir"
 rsync -av site/ "$pages_repo/$pages_subdir/"
 git -C "$pages_repo" status --short
-git -C "$pages_repo" add -- "$pages_subdir"
+git -C "$pages_repo" add -A -- "$pages_subdir"
 git -C "$pages_repo" diff --cached --stat
 git -C "$pages_repo" commit -m "Add Apple IIe disk lab"
 git -C "$pages_repo" push
@@ -200,8 +219,10 @@ source folder; it does not offer an arbitrary `/site` folder.
 For a standalone site deployed at the publishing root, the generated `.nojekyll`
 disables Jekyll and publishes the generated files directly. For an app embedded
 inside an existing Jekyll website, leave that website's global configuration
-alone. The app uses relative URLs and `notes.json`, so it does not require you to
-disable Jekyll for the rest of the site.
+alone and do not add a new `.nojekyll` at the repository root. The app uses
+relative URLs, `notes.json`, and UTF-8 `.txt` license notices, so it does not
+require you to disable Jekyll for the rest of the site. A `.nojekyll` inside the
+app subdirectory does not disable the enclosing site's Jekyll build.
 
 ## Verify the live URL
 

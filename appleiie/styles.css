@@ -379,18 +379,18 @@ textarea::placeholder { color: #5b8294; }
 }
 
 
-/* Only aged hardware plastics change; the CRT, page, and rainbow logo retain
-   their own colors. The labels stay readable against the darker case. */
-.chainsmoker-mode .monitor-case { background: linear-gradient(115deg, #b9a16b, #a88a51 60%, #89703e); border-color: #bda777; border-bottom-color: #77613a; box-shadow: inset 3px 3px 5px #e5d6ac66, inset -4px 0 6px #51401955, 2px 9px 15px #0007; }
-.chainsmoker-mode .monitor-stand { background: linear-gradient(#645233, #968050); }
-.chainsmoker-mode .computer-case { background: linear-gradient(113deg, #baa06a, #aa8c50 55%, #92743d); border-color: #bea471; border-bottom-color: #725b31; box-shadow: inset 0 2px 2px #dac28b, inset 0 -4px 0 #8a6c36, 0 15px 16px #0006; }
-.chainsmoker-mode .computer-case::before { background: #806537; box-shadow: 0 1px #d6bb7d99; }
-.chainsmoker-mode .case-brand { background: linear-gradient(110deg, #a18b5b, #c0aa76, #95804f); border-color: #806d43; color: #3e3827; }
-.chainsmoker-mode .monitor-brand, .chainsmoker-mode .case-bottom { color: #3f3827; }
-.chainsmoker-mode .drive { background: linear-gradient(110deg, #b19a64, #a48a53 60%, #8e753f); border-color: #b59e6d; border-bottom-color: #715c32; color: #302b1e; box-shadow: inset 1px 1px 1px #d3bc8666, inset -2px 0 1px #69542e, 3px 6px 9px #0006; }
-.chainsmoker-mode .drive-model { color: #3f3827; }
-.chainsmoker-mode .drive-label { color: #382f1d; background: #c6b080; border-color: #887143; box-shadow: 0 1px #d2bd88; }
-.chainsmoker-mode .keyboard-well { background: #665338; border-color: #80683d; }
+/* A light yellowed patina changes only the hardware plastics; the CRT, page,
+   and rainbow logo retain their own colors. */
+.chainsmoker-mode .monitor-case { background: linear-gradient(115deg, #d9c9a4, #cdbb94 60%, #b7a27b); border-color: #d7c6a0; border-bottom-color: #998260; box-shadow: inset 3px 3px 5px #f2e5c666, inset -4px 0 6px #75603d44, 2px 9px 15px #0007; }
+.chainsmoker-mode .monitor-stand { background: linear-gradient(#746344, #ac9670); }
+.chainsmoker-mode .computer-case { background: linear-gradient(113deg, #d8c79f, #cdb98f 55%, #bba478); border-color: #dac69d; border-bottom-color: #95805c; box-shadow: inset 0 2px 2px #ede0bd, inset 0 -4px 0 #ac9369, 0 15px 16px #0006; }
+.chainsmoker-mode .computer-case::before { background: #9e875e; box-shadow: 0 1px #dfcda699; }
+.chainsmoker-mode .case-brand { background: linear-gradient(110deg, #c3b28b, #ddcca6, #b5a078); border-color: #a3926c; color: #57503b; }
+.chainsmoker-mode .monitor-brand, .chainsmoker-mode .case-bottom { color: #60543c; }
+.chainsmoker-mode .drive { background: linear-gradient(110deg, #d0be96, #c0ad83 60%, #af996f); border-color: #d1bd95; border-bottom-color: #927b55; color: #4a3f2c; box-shadow: inset 1px 1px 1px #ebdcb966, inset -2px 0 1px #92794f, 3px 6px 9px #0006; }
+.chainsmoker-mode .drive-model { color: #5b4e35; }
+.chainsmoker-mode .drive-label { color: #51432b; background: #ddd0af; border-color: #aa936a; box-shadow: 0 1px #eadbb9; }
+.chainsmoker-mode .keyboard-well { background: #736044; border-color: #96805a; }
 .keyboard-key { cursor: pointer; touch-action: manipulation; }
 .keyboard-key:disabled { cursor: default; opacity: .7; }
 .keyboard-key.is-latched::after { content: ""; position: absolute; right: 2px; top: 2px; width: 2px; height: 2px; background: #b6f1e4; box-shadow: 0 0 3px #b6f1e4; }
