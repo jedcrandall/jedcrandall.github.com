@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070e16">
+    <meta name="description" content="A self-hosted Apple //e with green CRT, two writable Disk II drives, and private temporary disk copies.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <title>Apple II Disk Lab</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./launcher.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#screen">Skip to the computer</a>
+    <div class="app-shell">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">//e</span>
+          <div>
+            <p class="eyebrow">Personal computing · 1983</p>
+            <h1>Apple II <span>Disk Lab</span></h1>
+          </div>
+        </div>
+        <div class="session-badge"><span class="status-dot" aria-hidden="true"></span>MEMORY-ONLY SESSION</div>
+      </header>
+
+      <main class="workbench">
+        <section class="computer-panel" aria-labelledby="computer-heading">
+          <div class="section-heading computer-heading">
+            <h2 id="computer-heading"><span class="section-number">01 /</span> The computer</h2>
+            <span class="quiet-label" id="model-label">APPLE //e + DISK II</span>
+          </div>
+
+          <div class="hardware-stage" id="hardware-stage">
+            <div class="machine" id="machine" aria-label="Apple IIe computer. Drop a disk here to insert it in drive one.">
+              <div class="monitor-case">
+                <div class="monitor-top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="screen-bezel">
+                  <div class="screen-glass">
+                    <canvas id="screen" class="green-screen" width="560" height="384" tabindex="0" aria-label="Apple IIe display. Click here, then use your keyboard.">Your browser needs canvas support to display the Apple II.</canvas>
+                    <div class="boot-overlay" id="boot-status" role="status"><span class="boot-cursor" aria-hidden="true"></span>Starting the Apple //e…</div>
+                  </div>
+                </div>
+                <div class="monitor-footer" aria-hidden="true">
+                  <span class="monitor-brand">apple <b>Monitor II</b></span>
+                  <span class="monitor-knobs"><i></i><i></i><i class="monitor-power"></i></span>
+                </div>
+              </div>
+              <div class="monitor-stand" aria-hidden="true"></div>
+              <div class="computer-case">
+                <div class="case-upper" aria-hidden="true">
+                  <span class="case-brand">
+                    <svg class="rainbow-apple" viewBox="0 0 29 30" aria-hidden="true"><defs><linearGradient id="rainbow-apple-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b9b44"/><stop offset=".22" stop-color="#6b9b44"/><stop offset=".22" stop-color="#ddbd48"/><stop offset=".4" stop-color="#ddbd48"/><stop offset=".4" stop-color="#de8b38"/><stop offset=".56" stop-color="#de8b38"/><stop offset=".56" stop-color="#bd504b"/><stop offset=".72" stop-color="#bd504b"/><stop offset=".72" stop-color="#8c5f9c"/><stop offset=".86" stop-color="#8c5f9c"/><stop offset=".86" stop-color="#4d97a5"/></linearGradient></defs><path fill="url(#rainbow-apple-fill)" d="M15 8C12.7 8 11.9 6.7 9.6 6.8 5.6 7 3 10.2 3 14.6 3 20.6 7.1 27 10.5 27c1.6 0 2.4-.9 4.5-.9 2 0 2.7.9 4.2.9 3 0 5.7-4.1 6.8-7.1-3.2-1.2-4.7-4.7-3.2-7.5.6-1.1 1.4-1.9 2.3-2.4-1.5-2.1-3.5-3.3-5.6-3.3-1.8 0-3.1 1.3-4.5 1.3ZM15.2 5.8C15.1 3.3 17.7.8 20.7.8c.1 2.7-2.2 5.4-5.5 5Z"/></svg>
+                    <span>apple <b>//e</b></span>
+                  </span>
+                  <span class="case-vents"></span>
+                </div>
+                <div class="keyboard-well" aria-label="Apple IIe keyboard">
+                  <div class="keyboard-top-row"><button type="button" id="keyboard-reset" class="keyboard-key" aria-label="Reset key; latch Control first">RESET</button></div>
+                  <div class="keyboard-character-rows">
+                    <div class="key-row"><button type="button" class="keyboard-key key-wide" data-key-code="27" aria-label="Escape">ESC</button><button type="button" class="keyboard-key" data-key-code="49" aria-label="1">1</button><button type="button" class="keyboard-key" data-key-code="50" aria-label="2">2</button><button type="button" class="keyboard-key" data-key-code="51" aria-label="3">3</button><button type="button" class="keyboard-key" data-key-code="52" aria-label="4">4</button><button type="button" class="keyboard-key" data-key-code="53" aria-label="5">5</button><button type="button" class="keyboard-key" data-key-code="54" aria-label="6">6</button><button type="button" class="keyboard-key" data-key-code="55" aria-label="7">7</button><button type="button" class="keyboard-key" data-key-code="56" aria-label="8">8</button><button type="button" class="keyboard-key" data-key-code="57" aria-label="9">9</button><button type="button" class="keyboard-key" data-key-code="48" aria-label="0">0</button><button type="button" class="keyboard-key" data-key-code="45" aria-label="Minus">−</button><button type="button" class="keyboard-key" data-key-code="61" aria-label="=">=</button><button type="button" class="keyboard-key key-wide" data-key-code="127" aria-label="Delete">DELETE</button></div>
+                    <div class="key-row"><button type="button" class="keyboard-key key-wide" data-key-code="9" aria-label="Tab">TAB</button><button type="button" class="keyboard-key" data-key-code="81" aria-label="Q">Q</button><button type="button" class="keyboard-key" data-key-code="87" aria-label="W">W</button><button type="button" class="keyboard-key" data-key-code="69" aria-label="E">E</button><button type="button" class="keyboard-key" data-key-code="82" aria-label="R">R</button><button type="button" class="keyboard-key" data-key-code="84" aria-label="T">T</button><button type="button" class="keyboard-key" data-key-code="89" aria-label="Y">Y</button><button type="button" class="keyboard-key" data-key-code="85" aria-label="U">U</button><button type="button" class="keyboard-key" data-key-code="73" aria-label="I">I</button><button type="button" class="keyboard-key" data-key-code="79" aria-label="O">O</button><button type="button" class="keyboard-key" data-key-code="80" aria-label="P">P</button><button type="button" class="keyboard-key" data-key-code="91" aria-label="[">[</button><button type="button" class="keyboard-key" data-key-code="93" aria-label="]">]</button><button type="button" class="keyboard-key" data-key-code="92" aria-label="\">\</button></div>
+                    <div class="key-row"><button type="button" class="keyboard-key key-wide" data-modifier="control" aria-label="Control key; click to latch" aria-pressed="false">CTRL</button><button type="button" class="keyboard-key" data-key-code="65" aria-label="A">A</button><button type="button" class="keyboard-key" data-key-code="83" aria-label="S">S</button><button type="button" class="keyboard-key" data-key-code="68" aria-label="D">D</button><button type="button" class="keyboard-key" data-key-code="70" aria-label="F">F</button><button type="button" class="keyboard-key" data-key-code="71" aria-label="G">G</button><button type="button" class="keyboard-key" data-key-code="72" aria-label="H">H</button><button type="button" class="keyboard-key" data-key-code="74" aria-label="J">J</button><button type="button" class="keyboard-key" data-key-code="75" aria-label="K">K</button><button type="button" class="keyboard-key" data-key-code="76" aria-label="L">L</button><button type="button" class="keyboard-key" data-key-code="59" aria-label=";">;</button><button type="button" class="keyboard-key" data-key-code="39" aria-label="Apostrophe">'</button><button type="button" class="keyboard-key key-return" data-key-code="13" aria-label="Return">RETURN</button></div>
+                    <div class="key-row"><button type="button" class="keyboard-key key-shift" data-modifier="shift" aria-label="Shift key; click to latch" aria-pressed="false">SHIFT</button><button type="button" class="keyboard-key" data-key-code="90" aria-label="Z">Z</button><button type="button" class="keyboard-key" data-key-code="88" aria-label="X">X</button><button type="button" class="keyboard-key" data-key-code="67" aria-label="C">C</button><button type="button" class="keyboard-key" data-key-code="86" aria-label="V">V</button><button type="button" class="keyboard-key" data-key-code="66" aria-label="B">B</button><button type="button" class="keyboard-key" data-key-code="78" aria-label="N">N</button><button type="button" class="keyboard-key" data-key-code="77" aria-label="M">M</button><button type="button" class="keyboard-key" data-key-code="44" aria-label=",">,</button><button type="button" class="keyboard-key" data-key-code="46" aria-label=".">.</button><button type="button" class="keyboard-key" data-key-code="47" aria-label="/">/</button><button type="button" class="keyboard-key key-shift" data-modifier="shift" aria-label="Shift key; click to latch" aria-pressed="false">SHIFT</button></div>
+                  </div>
+                  <div class="key-row bottom-row">
+                    <span class="key-legend key-wide" aria-label="Capital letters enabled">CAPS LOCK</span>
+                    <button type="button" id="apple-open" class="keyboard-key apple-key" data-modifier="openApple" aria-label="Open Apple key; click to latch" aria-pressed="false" title="Open Apple · left Alt · click to latch">
+                      <svg class="apple-icon apple-outline" viewBox="0 0 29 30" aria-hidden="true"><path d="M15 8C12.7 8 11.9 6.7 9.6 6.8 5.6 7 3 10.2 3 14.6 3 20.6 7.1 27 10.5 27c1.6 0 2.4-.9 4.5-.9 2 0 2.7.9 4.2.9 3 0 5.7-4.1 6.8-7.1-3.2-1.2-4.7-4.7-3.2-7.5.6-1.1 1.4-1.9 2.3-2.4-1.5-2.1-3.5-3.3-5.6-3.3-1.8 0-3.1 1.3-4.5 1.3ZM15.2 5.8C15.1 3.3 17.7.8 20.7.8c.1 2.7-2.2 5.4-5.5 5Z"/></svg>
+                    </button>
+                    <button type="button" class="keyboard-key spacebar" data-key-code="32" aria-label="Space"></button>
+                    <button type="button" id="apple-closed" class="keyboard-key apple-key" data-modifier="closedApple" aria-label="Closed Apple key; click to latch" aria-pressed="false" title="Closed Apple · right Alt · click to latch">
+                      <svg class="apple-icon apple-solid" viewBox="0 0 29 30" aria-hidden="true"><path d="M15 8C12.7 8 11.9 6.7 9.6 6.8 5.6 7 3 10.2 3 14.6 3 20.6 7.1 27 10.5 27c1.6 0 2.4-.9 4.5-.9 2 0 2.7.9 4.2.9 3 0 5.7-4.1 6.8-7.1-3.2-1.2-4.7-4.7-3.2-7.5.6-1.1 1.4-1.9 2.3-2.4-1.5-2.1-3.5-3.3-5.6-3.3-1.8 0-3.1 1.3-4.5 1.3ZM15.2 5.8C15.1 3.3 17.7.8 20.7.8c.1 2.7-2.2 5.4-5.5 5Z"/></svg>
+                    </button>
+                    <button type="button" class="keyboard-key" data-key-code="8" aria-label="Left arrow">←</button><button type="button" class="keyboard-key" data-key-code="21" aria-label="Right arrow">→</button><button type="button" class="keyboard-key" data-key-code="10" aria-label="Down arrow">↓</button><button type="button" class="keyboard-key" data-key-code="11" aria-label="Up arrow">↑</button>
+                  </div>
+                </div>
+                <div class="case-bottom" aria-hidden="true"><span class="power-lamp"></span>POWER</div>
+              </div>
+            </div>
+
+            <div class="drives" aria-label="Floppy drives">
+              <div class="drive-wrap">
+                <div class="drive" id="drive-1" role="button" tabindex="0" aria-label="Drive one. Drop a disk here, or activate to choose a disk.">
+                  <div class="drive-topline"><span class="drive-model">DISK II</span><span class="drive-number">1 <i class="drive-led" id="drive-1-led"></i></span></div>
+                  <div class="drive-slot" aria-hidden="true"><span class="drive-latch"></span></div>
+                  <div class="drive-label" id="drive-1-name">Drop a disk here</div>
+                </div>
+                <button class="eject-button" type="button" data-eject="1" aria-label="Eject disk from drive one">Drive 1 <span aria-hidden="true">⏏</span> Eject</button>
+              </div>
+              <div class="drive-wrap">
+                <div class="drive" id="drive-2" role="button" tabindex="0" aria-label="Drive two. Drop a disk here, or activate to choose a disk.">
+                  <div class="drive-topline"><span class="drive-model">DISK II</span><span class="drive-number">2 <i class="drive-led" id="drive-2-led"></i></span></div>
+                  <div class="drive-slot" aria-hidden="true"><span class="drive-latch"></span></div>
+                  <div class="drive-label" id="drive-2-name">Drop a disk here</div>
+                </div>
+                <button class="eject-button" type="button" data-eject="2" aria-label="Eject disk from drive two">Drive 2 <span aria-hidden="true">⏏</span> Eject</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="machine-controls" aria-label="Computer controls">
+            <button type="button" id="reboot" class="button primary key-chord" aria-label="Control Open Apple Reset" title="Control + Open Apple + Reset · Shift + F2">
+              <span class="chord-key">Ctrl</span><span class="chord-plus" aria-hidden="true">+</span>
+              <svg class="apple-icon apple-outline" viewBox="0 0 29 30" aria-hidden="true"><path d="M15 8C12.7 8 11.9 6.7 9.6 6.8 5.6 7 3 10.2 3 14.6 3 20.6 7.1 27 10.5 27c1.6 0 2.4-.9 4.5-.9 2 0 2.7.9 4.2.9 3 0 5.7-4.1 6.8-7.1-3.2-1.2-4.7-4.7-3.2-7.5.6-1.1 1.4-1.9 2.3-2.4-1.5-2.1-3.5-3.3-5.6-3.3-1.8 0-3.1 1.3-4.5 1.3ZM15.2 5.8C15.1 3.3 17.7.8 20.7.8c.1 2.7-2.2 5.4-5.5 5Z"/></svg>
+              <span class="chord-plus" aria-hidden="true">+</span><span class="chord-key">Reset</span>
+            </button>
+            <button type="button" id="reset" class="button key-chord" aria-label="Control Reset" title="Control + Reset · F2"><span class="chord-key">Ctrl</span><span class="chord-plus" aria-hidden="true">+</span><span class="chord-key">Reset</span></button>
+            <span class="control-divider" aria-hidden="true"></span>
+            <button type="button" id="power-cycle" class="button power-switch" role="switch" aria-checked="true" aria-label="Power on. Switch off the Apple IIe." title="Power switch; working disks are kept"><span class="switch-track" aria-hidden="true"><span></span></span>Power <b id="power-state">ON</b></button>
+            <button type="button" id="pause" class="button" aria-pressed="false">Pause</button>
+            <button type="button" id="paddle-toggle" class="button icon-button paddle-toggle" aria-label="Show paddle controller" aria-controls="paddle-panel" aria-expanded="false" title="Paddle controller"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 18v10h8V18M7 11a9 9 0 1 1 18 0c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M11 7h10M10 11h12M11 15h10"/></svg></button>
+            <button type="button" id="fullscreen" class="button icon-button" aria-label="Full screen" title="Full screen"><span aria-hidden="true">⛶</span></button>
+          </div>
+          <div class="keyboard-help"><span>Click Ctrl, Shift, or an Apple key to latch it; click again to release.</span><button type="button" id="release-modifiers" class="release-modifiers" disabled>Release modifiers</button></div>
+          <p class="under-controls">Reset keeps RAM. Power off / on starts with fresh RAM. Working disks keep their changes.</p>
+          <section class="paddle-panel" id="paddle-panel" aria-labelledby="paddle-title" hidden>
+            <div class="paddle-heading"><h3 id="paddle-title">Paddle 1</h3><button type="button" id="paddle-close" class="button" aria-label="Close paddle controller">Close ×</button></div>
+            <div class="paddle-body"><div class="paddle-case"><label for="paddle-position">Position</label><span class="paddle-end" aria-hidden="true">TOP</span><input id="paddle-position" type="range" min="0" max="100" value="50" aria-label="Paddle 1 vertical position" aria-orientation="vertical" aria-valuetext="50 percent from top"><span class="paddle-end" aria-hidden="true">BOTTOM</span></div><div class="paddle-instructions"><button type="button" id="paddle-button" class="paddle-button" aria-pressed="false">Paddle button</button><p>Slide up or down to move the paddle. Hold the button to press it; release to let go.</p><p>The slider also accepts arrow keys. Open Apple and this button share the original joystick input.</p></div></div>
+          </section>
+          <div class="status-bar" id="status" role="status" aria-live="polite">Preparing your workbench…</div>
+        </section>
+
+        <aside class="sidebar" aria-label="Disk shelf and settings">
+          <section class="shelf-panel" aria-labelledby="shelf-heading">
+            <div class="section-heading">
+              <h2 id="shelf-heading"><span class="section-number">02 /</span> Disk shelf</h2>
+              <span class="shelf-count" id="session-summary">0 disks</span>
+            </div>
+            <p class="panel-description">Drag a disk onto either drive. Ejected disks keep their changes.</p>
+            <input id="disk-input" type="file" multiple accept=".dsk,.do,.po,.nib,.2mg,.woz" hidden>
+            <div class="shelf-buttons">
+              <button type="button" id="add-disks" class="button wide"><span aria-hidden="true">＋</span> Add disk images</button>
+              <button type="button" id="blank-disk" class="button subtle" title="Create a blank 140 KB disk image">Blank disk</button>
+            </div>
+            <div class="disk-list" id="disk-list" aria-label="Session disk images">
+              <div class="empty-shelf" id="disk-empty">
+                <div class="empty-disk" aria-hidden="true"><span></span></div>
+                <p>Your disks go here</p>
+                <span>Drop images from your computer or add them to this website’s disk directory.</span>
+              </div>
+            </div>
+            <p class="selected-disk" id="selected-disk">Select a disk to see its details.</p>
+            <p class="format-note">DSK · DO · PO · NIB · 2MG · WOZ</p>
+          </section>
+
+          <section class="settings-panel" aria-labelledby="settings-heading">
+            <div class="section-heading"><h2 id="settings-heading"><span class="section-number">03 /</span> Workbench</h2></div>
+            <div class="settings-grid">
+              <label for="speed">CPU speed<select id="speed"><option value="1">1× · original</option><option value="2">2×</option><option value="4">4×</option></select></label>
+              <label for="display-mode">Display<select id="display-mode"><option value="green" selected>Green phosphor</option><option value="color">Color</option></select></label>
+            </div>
+            <div class="audio-controls">
+              <div class="audio-topline"><button type="button" id="mute" class="button" aria-pressed="false">Sound on</button><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume"></div>
+              <label class="checkbox-control" for="drive-sounds"><input type="checkbox" id="drive-sounds" checked><span>Disk drive sounds</span></label>
+              <label class="checkbox-control" for="chainsmoker-mode"><input type="checkbox" id="chainsmoker-mode"><span>Chainsmoker mode</span></label>
+              <p class="audio-hint">Click a control to enable audio.</p>
+            </div>
+            <button type="button" id="fresh-session" class="button danger wide">New session</button>
+            <p class="small-note">Discards this session’s disk changes.</p>
+          </section>
+
+          <details class="help-panel" open>
+            <summary>At the keyboard <span aria-hidden="true">＋</span></summary>
+            <div class="help-content">
+              <p>Insert a bootable disk in <strong>Drive 1</strong>, then use <strong>Ctrl + Open Apple + Reset</strong>. Click the display to type.</p>
+              <p><strong>Ctrl + Reset</strong> resets the CPU with RAM intact. <strong>Power</strong> is an on/off switch. Turning it back on starts with fresh RAM and keeps your working disks.</p>
+              <p>On your keyboard: <strong>left Alt</strong> is Open Apple; <strong>right Alt</strong> is Closed Apple. <strong>Shift + F2</strong> performs the boot chord; <strong>F2</strong> performs Reset.</p>
+              <p>Click the drawn <strong>Ctrl</strong> and <strong>Open Apple</strong> keys, then <strong>Reset</strong>, to send a chord without holding any keys. Only modifier keys latch. The paddle icon opens a mouse, touch, and keyboard controller.</p>
+              <p>Existing disk viruses can spread when their code runs and accesses another writable disk. A <strong>Modified</strong> badge records disk writes; identifying an infection requires checking the disk’s contents.</p>
+            </div>
+          </details>
+
+          <details class="help-panel paste-panel">
+            <summary>Paste text into the Apple II <span aria-hidden="true">＋</span></summary>
+            <div class="help-content">
+              <label class="sr-only" for="paste-text">Text to type into the emulated keyboard</label>
+              <textarea id="paste-text" rows="4" spellcheck="false" placeholder="Type or paste BASIC commands…"></textarea>
+              <button type="button" id="paste-button" class="button wide">Type into computer</button>
+            </div>
+          </details>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Disk changes stay in this tab unless you download a copy.</span>
+        <div class="footer-corner">
+          <aside class="corner-credits" aria-label="Project credits">
+            <p>Created by ChatGPT<br>Producer and Director <strong>Jedidiah Crandall</strong></p>
+            <details id="project-credits">
+              <summary>Open-source credits</summary>
+              <ul id="credits-projects">
+                <li><a href="https://github.com/whscullin/apple2js" target="_blank" rel="noopener noreferrer">apple2js — Will Scullin</a></li>
+                <li><a href="https://github.com/whscullin/cpu6502" target="_blank" rel="noopener noreferrer">cpu6502 — Will Scullin</a></li>
+                <li><a href="https://github.com/whscullin/apple2shader" target="_blank" rel="noopener noreferrer">apple2shader</a></li>
+                <li><a href="https://github.com/DrGoldfire/Z80.js" target="_blank" rel="noopener noreferrer">Z80.js — Molly Howell and contributors</a></li>
+              </ul>
+              <a href="./dist/THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener noreferrer">License notices</a>
+              <span aria-hidden="true"> · </span><a href="./GITHUB-PAGES.txt" target="_blank" rel="noopener noreferrer">Setup</a>
+            </details>
+          </aside>
+          <button id="notes-toggle" class="notes-toggle" type="button" aria-label="Open the workbench cheat sheet" aria-haspopup="dialog" aria-controls="notes-dialog" aria-expanded="false" title="Odd bits of raw data">
+            <svg class="notes-apple" viewBox="0 0 29 30" aria-hidden="true"><defs><linearGradient id="notes-apple-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#61a744"/><stop offset=".21" stop-color="#61a744"/><stop offset=".21" stop-color="#f6da3f"/><stop offset=".39" stop-color="#f6da3f"/><stop offset=".39" stop-color="#f5a034"/><stop offset=".56" stop-color="#f5a034"/><stop offset=".56" stop-color="#de5052"/><stop offset=".72" stop-color="#de5052"/><stop offset=".72" stop-color="#a16bb1"/><stop offset=".86" stop-color="#a16bb1"/><stop offset=".86" stop-color="#55a8d1"/></linearGradient></defs><path fill="url(#notes-apple-fill)" d="M15 8C12.7 8 11.9 6.7 9.6 6.8 5.6 7 3 10.2 3 14.6 3 20.6 7.1 27 10.5 27c1.6 0 2.4-.9 4.5-.9 2 0 2.7.9 4.2.9 3 0 5.7-4.1 6.8-7.1-3.2-1.2-4.7-4.7-3.2-7.5.6-1.1 1.4-1.9 2.3-2.4-1.5-2.1-3.5-3.3-5.6-3.3-1.8 0-3.1 1.3-4.5 1.3ZM15.2 5.8C15.1 3.3 17.7.8 20.7.8c.1 2.7-2.2 5.4-5.5 5Z"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="notes-dialog" class="notes-dialog" aria-labelledby="notes-title" aria-modal="true">
+      <header class="notes-header"><div><p class="eyebrow">The program with a personality</p><h2 id="notes-title">Workbench notes</h2></div><button id="notes-close" type="button" class="button" aria-label="Close the cheat sheet">Close <span aria-hidden="true">×</span></button></header>
+      <article id="notes-content" class="notes-content" aria-live="polite"><p>Loading notes…</p></article>
+    </dialog>
+    <noscript><div class="noscript-message">JavaScript is required to run the Apple II emulator.</div></noscript>
+  </body>
+</html>

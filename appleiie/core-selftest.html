@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
+  <title>Apple II hardware self-test</title>
+  <script src="./dist/core-selftest.js" defer></script>
+</head>
+<body>
+  <h1>Apple II hardware self-test</h1>
+  <p>This exercises the downloaded emulator core with an original test boot sector and blank disk.</p>
+  <canvas id="screen" width="560" height="384"></canvas>
+  <pre id="result">Running…</pre>
+</body>
+</html>
