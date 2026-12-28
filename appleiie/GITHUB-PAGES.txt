@@ -7,6 +7,13 @@ on the live website. The optional Python HTTP server is only a local preview.
 
 ## Build the publishable directory
 
+For an upgrade, unpack this release into a fresh project directory. Copy the
+disk images you want to keep offering from your previous project or deployment
+directory beside the new `build.py` **before building**. The generated catalog
+lists this build's collection; existing deployment images are retained as files
+but are not automatically imported into a newly built catalog. Publishing's
+**merge** choice preserves your deployed cheat-sheet additions.
+
 From the unzipped project directory:
 
 ```bash
@@ -34,7 +41,9 @@ python3 build.py --upstream /path/to/apple2js --z80-upstream /path/to/Z80.js
 The build runs a small real Z80 CPU instruction/state check before bundling it.
 This checks the fetched CPU interface; CP/M disk compatibility also needs the
 browser hardware test and an Apple II SoftCard CP/M disk image.
-No CP/M disk image or private test fixture is included in the published app.
+No CP/M operating-system disk image or private test fixture is included in the
+published app. The supplied `Teaching-CPM.po` is a **nonbootable data disk** for
+Drive 2; first boot your own compatible CP/M system disk in Drive 1.
 
 Put the disk images you want to offer beside the project's `index.html` before
 running the build. For example:
@@ -94,6 +103,29 @@ skip it, **a** for yes to all remaining replacements, or **q** to stop. Files
 already copied remain if you stop. The final receipt shows the destination and
 counts of copied, overwritten, skipped, and removed files.
 
+**Your deployed cheat sheet is protected.** If `notes.md` already exists in the
+chosen website directory, it gets a separate **keep / merge / quit** question.
+The publisher never gives it the ordinary overwrite option; **yes to all**
+cannot bypass this choice. On this upgrade, choose **merge** to add the new
+BASIC, CP/M, assembly, Elk Cloner, and artifact-source sections while keeping
+your own entries. New subsections are added under matching headings. Existing
+section text wins when the incoming prose differs; the helper reports those
+conflicts so you can compare the built `site/notes.md` and edit manually later.
+Repeated merging does not keep duplicating the added sections.
+
+For revisions to text under an existing heading, such as the 0.6.1 wording and
+boot-table updates, compare the incoming `site/notes.md` with your deployed
+`notes.md` and incorporate the changes you approve into the deployed file.
+Then choose **keep** when publishing to regenerate its matching `notes.json`.
+The conservative merge deliberately retains conflicting local prose; it cannot
+decide that your existing text should be discarded merely because a new release
+phrases it differently.
+
+Choose **keep** to preserve the deployed Markdown exactly. In either case the
+helper regenerates the browser's `notes.json` from that chosen Markdown. You
+cannot accidentally retain your Markdown while publishing a different generated
+cheat sheet over it. An initial copy is made when no deployed `notes.md` exists.
+
 When upgrading an older build, the helper announces obsolete generated Markdown
 license notices such as `dist/third-party/z80js-LICENSE.md`. After copying their
 UTF-8 `.txt` replacements, it offers to remove those old generated notices.
@@ -150,11 +182,17 @@ GITHUB-PAGES.txt
 SOFTCARD.md           CP/M setup and hardware details
 VALIDATION.md         verification record and limitations
 core-selftest.html    optional hardware verification page
+docs/                 technical reading guides
+examples/             original assembly sources, binaries, and build instructions
+Teaching-CPM.po       original nonbootable CP/M data disk for Drive 2
 ```
 
 Copy an `assets/` directory too if the build produces one. The rule is to copy
 the complete generated directory; do not pick individual JavaScript files.
 
+For an upgrade, prefer `publish.py` so your deployed notes can be kept or merged.
+A manual file copy has no such protection: retain or manually merge the existing
+`notes.md`, and regenerate `notes.json` to match before replacing runtime files.
 For an upgrade made by manual copy, remove the old generated
 `dist/third-party/z80js-LICENSE.md` only after its new `.txt` replacement has been
 copied. Otherwise Jekyll may still attempt to render the old Markdown file. The

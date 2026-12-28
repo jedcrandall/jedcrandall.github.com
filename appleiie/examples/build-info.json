@@ -1,0 +1,53 @@
+{
+  "6502": {
+    "origin": 24576,
+    "bytes": 1046,
+    "sourceBytes": 4675,
+    "labels": {
+      "START": 24576,
+      "COPY": 24580,
+      "DUMP": 24594,
+      "ROW": 24597,
+      "BYTE": 24614,
+      "ENDROW": 24638,
+      "TAIL": 24650,
+      "DONE": 24661,
+      "SETUP": 24662,
+      "MORE": 24679,
+      "FETCH": 24684,
+      "GOT": 24694,
+      "LOWER": 24701,
+      "HEX": 24705,
+      "NIBBLE": 24723,
+      "DIGIT": 24730,
+      "OUT": 24733,
+      "NORMAL": 24739,
+      "SUFFIX": 24745,
+      "TEXT": 24754,
+      "FINISH": 25622
+    }
+  },
+  "z80": {
+    "origin": 256,
+    "bytes": 992,
+    "sourceBytes": 4508,
+    "labels": {
+      "START": 256,
+      "COPY": 262,
+      "DUMP": 274,
+      "ROW": 280,
+      "BYTE": 297,
+      "ENDROW": 320,
+      "TAIL": 332,
+      "HEX": 341,
+      "NIBBLE": 361,
+      "DIGIT": 367,
+      "OUT": 372,
+      "CHAR": 391,
+      "SEND": 392,
+      "SUFFIX": 402,
+      "TEXT": 411,
+      "FINISH": 1248
+    }
+  }
+}

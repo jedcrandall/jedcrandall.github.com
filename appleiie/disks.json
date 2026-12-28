@@ -2,64 +2,8 @@
   "version": 1,
   "disks": [
     {
-      "name": "Apple DOS 3.3 August 1980.dsk",
-      "url": "./Apple%20DOS%203.3%20August%201980.dsk"
-    },
-    {
-      "name": "Apple DOS 3.3 January 1983.dsk",
-      "url": "./Apple%20DOS%203.3%20January%201983.dsk"
-    },
-    {
-      "name": "BRIARROSE.DSK",
-      "url": "./BRIARROSE.DSK"
-    },
-    {
-      "name": "BRIARROSEB.DSK",
-      "url": "./BRIARROSEB.DSK"
-    },
-    {
-      "name": "CPM_Apple_CPM._B.dsk",
-      "url": "./CPM_Apple_CPM._B.dsk"
-    },
-    {
-      "name": "CPM_Apple_CPM.dsk",
-      "url": "./CPM_Apple_CPM.dsk"
-    },
-    {
-      "name": "DOS3311-full-height-paddle.do",
-      "url": "./DOS3311-full-height-paddle.do"
-    },
-    {
-      "name": "DOS3311-repaired.do",
-      "url": "./DOS3311-repaired.do"
-    },
-    {
-      "name": "ElkCloner.dsk",
-      "url": "./ElkCloner.dsk"
-    },
-    {
-      "name": "Frogger (4am crack).dsk",
-      "url": "./Frogger%20%284am%20crack%29.dsk"
-    },
-    {
-      "name": "HANSEL.DSK",
-      "url": "./HANSEL.DSK"
-    },
-    {
-      "name": "HANSELB.DSK",
-      "url": "./HANSELB.DSK"
-    },
-    {
-      "name": "Lemonade_Stand_1979_Apple.dsk",
-      "url": "./Lemonade_Stand_1979_Apple.dsk"
-    },
-    {
-      "name": "Sabotage-DOS33.dsk",
-      "url": "./Sabotage-DOS33.dsk"
-    },
-    {
-      "name": "SABOTAGE.DSK",
-      "url": "./SABOTAGE.DSK"
+      "name": "Teaching-CPM.po",
+      "url": "./Teaching-CPM.po"
     }
   ]
 }

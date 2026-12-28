@@ -2,12 +2,19 @@
 
 A beige Apple //e, green CRT and two Disk II drives on an '80s neon workbench. Drag local images or website disks onto the computer or either drive. Working disks keep their writes when ejected or reset. **Download copy** saves a working disk to your computer for later.
 
-Version 0.5.0 confines publishing to the chosen destination, supplies UTF-8 text
-license notices for Jekyll websites, and gives Chainsmoker mode a subtler yellowed
-cream finish. The on/off power switch, clickable modifiers, pop-up paddle,
-slot-4 Z80 SoftCard, editable Markdown notes behind the rainbow Apple, credits,
-hosted-disk shelf, green/color monitor switch, and drive calibration clacks
-remain available.
+Version 0.6.1 adds a general-reader copy-protection/cracking history section,
+Parmaster and Jedi Hackers context, a clearer Elk Cloner boot/effect schedule,
+and the disk-loaded Integer BASIC mini-assembler route. The notes use
+self-guided exploration language throughout.
+
+Version 0.6.0 added mobile typing by tapping the display or **Keyboard**, an
+Elk Cloner boot-count helper, readable Markdown tables, and expanded reference
+notes covering BASIC, CP/M, 6502/Z80 assembly, quines, and historical artifacts.
+The included original data disk contains HELLO and a source-printing Z80
+quine; boot your own compatible CP/M disk first. Publishing now protects existing
+deployed cheat-sheet edits with **keep / merge / quit** instead of overwrite.
+The on/off switch, sticky modifiers, paddle, green/color monitor, subtle
+Chainsmoker finish, and event-driven speaker/drive sounds remain available.
 
 **Hosting:** the built app is entirely static, including CP/M, sound and working
 disk downloads. See [GITHUB-PAGES.md](GITHUB-PAGES.md) for exact copy and publishing
@@ -38,7 +45,7 @@ python3 publish.py
 At the prompt, type a directory such as
 `/home/jedi/gitrepos/jedcrandall.github.com/appleiie`. Press **Tab** to complete
 directory names, including paths with spaces. Missing destination directories
-are created. Existing files prompt for **yes**, **skip**, **yes to all**, or
+are created. Ordinary existing files prompt for **yes**, **skip**, **yes to all**, or
 **quit**; pressing Enter skips that file. The helper copies all of `site/`'s
 contents, including hidden files, notes, disks, bundles, and workers, directly
 into the displayed destination. App files are never also copied into its parent
@@ -49,6 +56,14 @@ announced removals. It reports copied, overwritten, skipped, and removed counts.
 It works offline and does not
 commit or push your website repository. Review and publish your Git changes as
 usual; [GITHUB-PAGES.md](GITHUB-PAGES.md) includes the commands.
+
+An existing deployment `notes.md` always has its own **keep / merge / quit**
+choice, including after **yes to all**. Choose **merge** to add missing sections
+and subsections while preserving local text; conflicting section bodies are
+retained and listed for manual review. Repeating the merge does not append the
+same sections again. Choose **keep** to leave that Markdown byte-for-byte as it
+is. The publisher generates `notes.json` from the final deployed Markdown in
+either case, so another generated file cannot replace your chosen notes.
 
 You can also supply the directory as an argument:
 
@@ -85,8 +100,10 @@ formats. The build copies the images unchanged into `site/` and creates
 and cataloged. Conflicting names or different contents under the same name fail
 with an explanation instead of overwriting disks.
 
-The source ZIP does not bundle Apple DOS disks. Put a separately supplied `.do`
-image beside `build.py` before building to offer it on the disk shelf too.
+The source ZIP does not bundle Apple DOS or CP/M operating-system disks. Its
+`Teaching-CPM.po` is an original **nonbootable data disk**, used in Drive 2 after booting
+your own Microsoft SoftCard CP/M 2.2 disk in Drive 1. Put your other `.do` or
+supported images beside `build.py` before building to offer them on the shelf.
 
 ```sh
 cp /path/to/Boot.DSK .
@@ -104,9 +121,24 @@ The npm shortcuts target the built directory too: `npm run serve` previews
 `site/`, and `npm run catalog` refreshes its disk list after adding images there.
 
 Edit `notes.md`, then rebuild to update the secret cheat sheet. It supports
-headings, lists, code, emphasis, blockquotes and Markdown links. Every link opens
+headings, lists, code, emphasis, blockquotes, tables and Markdown links. Every link opens
 in a new tab. The generated `notes.json` keeps its Markdown content intact when
 the app is embedded in an existing Jekyll website.
+
+On a phone or tablet, tap the Apple display or **Keyboard** to open the device's
+keyboard. The keyboard is not opened automatically on startup. Use the drawn
+Apple keyboard for sticky Ctrl/Shift/Apple keys, arrows, and Reset. Keyboard
+composition, pasted text, Return, and Backspace enter the paced guest input
+queue. Unsupported non-ASCII characters are skipped with a message.
+
+The **Set count** field below Chainsmoker mode types the v2.0 counter commands
+and a final `PRINT USR(12)`. Start at a ready infected DOS/Applesoft prompt with
+the intended writable disk selected. The field stores the exact byte entered;
+the next infected boot increments it. The button does not reboot the machine.
+
+See the rainbow-Apple cheat sheet and [docs/elk-cloner.md](docs/elk-cloner.md)
+for the technical reading guide, and [examples/README.md](examples/README.md)
+for the original source-printing assembly quines and reproducible build steps.
 
 For offline source checkouts, also provide the Z80 CPU source:
 
@@ -147,7 +179,7 @@ Run `python3 publish.py` to copy the built site into your local website director
 then commit and push that repository. For a manual upload, copy **the contents of
 `site/`** into the directory you want to serve, including `dist/` and every
 generated JavaScript chunk and worker. Relative paths support deployment under a
-directory such as `/courses/network-security/apple2/`.
+directory such as `/retro/apple2/`.
 
 The server only needs to serve static HTML, CSS, JavaScript, JSON, and binary disk files over HTTP or HTTPS. Serve `.js` as JavaScript and `.json` as JSON. Keep the disk images as binary bytes; use `application/octet-stream` when choosing their MIME type. No PHP, Node server, database, cross-origin isolation headers, service worker, or browser filesystem permission is required at runtime.
 
@@ -319,7 +351,7 @@ the hardware self-test separately.
 
 ## Attribution
 
-**Created by ChatGPT. Producer and Director Jedidiah Crandall.**
+**Created by ChatGPT. Producer and Director jedimaestro@asu.edu.**
 
 The wrapper code and original test fixture are provided under the included MIT license. [apple2js by Will Scullin](https://github.com/whscullin/apple2js), its CPU library, and its shader library retain their respective licenses. [Z80.js by Molly Howell and contributors](https://github.com/DrGoldfire/Z80.js) supplies the Z80 CPU under MIT. The build collects their notices as UTF-8 text in `dist/THIRD_PARTY_LICENSES.txt` and `dist/third-party/`, and records source provenance in `dist/build-info.json`.
 

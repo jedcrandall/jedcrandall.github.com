@@ -37,7 +37,8 @@
                 <div class="monitor-top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
                 <div class="screen-bezel">
                   <div class="screen-glass">
-                    <canvas id="screen" class="green-screen" width="560" height="384" tabindex="0" aria-label="Apple IIe display. Click here, then use your keyboard.">Your browser needs canvas support to display the Apple II.</canvas>
+                    <canvas id="screen" class="green-screen" width="560" height="384" tabindex="0" aria-label="Apple IIe display. Tap to open your device keyboard, or click and type.">Your browser needs canvas support to display the Apple II.</canvas>
+                    <textarea id="mobile-keyboard-input" class="mobile-keyboard-input" rows="1" tabindex="-1" inputmode="text" enterkeyhint="enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type into the Apple IIe" aria-describedby="mobile-keyboard-help"></textarea>
                     <div class="boot-overlay" id="boot-status" role="status"><span class="boot-cursor" aria-hidden="true"></span>Starting the Apple //e…</div>
                   </div>
                 </div>
@@ -109,10 +110,11 @@
             <span class="control-divider" aria-hidden="true"></span>
             <button type="button" id="power-cycle" class="button power-switch" role="switch" aria-checked="true" aria-label="Power on. Switch off the Apple IIe." title="Power switch; working disks are kept"><span class="switch-track" aria-hidden="true"><span></span></span>Power <b id="power-state">ON</b></button>
             <button type="button" id="pause" class="button" aria-pressed="false">Pause</button>
+            <button type="button" id="mobile-keyboard-toggle" class="button" aria-label="Open your device keyboard for the Apple IIe" aria-controls="mobile-keyboard-input" aria-pressed="false">Keyboard</button>
             <button type="button" id="paddle-toggle" class="button icon-button paddle-toggle" aria-label="Show paddle controller" aria-controls="paddle-panel" aria-expanded="false" title="Paddle controller"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 18v10h8V18M7 11a9 9 0 1 1 18 0c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M11 7h10M10 11h12M11 15h10"/></svg></button>
             <button type="button" id="fullscreen" class="button icon-button" aria-label="Full screen" title="Full screen"><span aria-hidden="true">⛶</span></button>
           </div>
-          <div class="keyboard-help"><span>Click Ctrl, Shift, or an Apple key to latch it; click again to release.</span><button type="button" id="release-modifiers" class="release-modifiers" disabled>Release modifiers</button></div>
+          <div class="keyboard-help"><span id="mobile-keyboard-help">Tap the screen or Keyboard to type with your device keyboard. Click Ctrl, Shift, or an Apple key to latch it; click again to release.</span><button type="button" id="release-modifiers" class="release-modifiers" disabled>Release modifiers</button></div>
           <p class="under-controls">Reset keeps RAM. Power off / on starts with fresh RAM. Working disks keep their changes.</p>
           <section class="paddle-panel" id="paddle-panel" aria-labelledby="paddle-title" hidden>
             <div class="paddle-heading"><h3 id="paddle-title">Paddle 1</h3><button type="button" id="paddle-close" class="button" aria-label="Close paddle controller">Close ×</button></div>
@@ -154,6 +156,11 @@
               <div class="audio-topline"><button type="button" id="mute" class="button" aria-pressed="false">Sound on</button><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume"></div>
               <label class="checkbox-control" for="drive-sounds"><input type="checkbox" id="drive-sounds" checked><span>Disk drive sounds</span></label>
               <label class="checkbox-control" for="chainsmoker-mode"><input type="checkbox" id="chainsmoker-mode"><span>Chainsmoker mode</span></label>
+              <div class="elk-count-control">
+                <label for="elk-boot-count">Elk Cloner boot count</label>
+                <div class="elk-count-entry"><input id="elk-boot-count" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" size="3" placeholder="0–255" autocomplete="off" aria-describedby="elk-boot-count-help"><button type="button" id="elk-boot-count-set" class="button">Set count</button></div>
+                <p id="elk-boot-count-help">Use a ready infected DOS prompt and the DOS-selected writable drive. The next infected boot increments this count.</p>
+              </div>
               <p class="audio-hint">Click a control to enable audio.</p>
             </div>
             <button type="button" id="fresh-session" class="button danger wide">New session</button>
@@ -183,10 +190,10 @@
       </main>
 
       <footer class="page-footer">
-        <span>Disk changes stay in this tab unless you download a copy.</span>
+        <span>Apple //e Disk Lab 0.6.1 · Disk changes stay in this tab unless you download a copy.</span>
         <div class="footer-corner">
           <aside class="corner-credits" aria-label="Project credits">
-            <p>Created by ChatGPT<br>Producer and Director <strong>Jedidiah Crandall</strong></p>
+            <p>Created by ChatGPT<br>Producer and Director <strong>jedimaestro@asu.edu</strong></p>
             <details id="project-credits">
               <summary>Open-source credits</summary>
               <ul id="credits-projects">

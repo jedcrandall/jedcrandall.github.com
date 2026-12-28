@@ -35,6 +35,16 @@
 .notes-content code { font: 17px/1.75 var(--mono); font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: "zero" 1; padding: 2px 5px; border-radius: 3px; background: #020b10; color: #c7e8b7; }
 .notes-content pre { overflow: auto; padding: 14px 16px; border: 1px solid #294a50; border-left: 3px solid #79b292; border-radius: 4px; background: #020b10; tab-size: 4; }
 .notes-content pre code { padding: 0; background: transparent; white-space: pre; font-size: 17px; }
+.notes-table-wrap { overflow-x: auto; max-width: 100%; margin: 18px 0; border: 1px solid #33535b; border-radius: 4px; overscroll-behavior-x: contain; }
+.notes-table-wrap:focus-visible { outline: 2px solid #86d7e5; outline-offset: 2px; }
+.notes-content table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.notes-content th, .notes-content td { padding: 10px 12px; min-width: 7em; max-width: 30em; border-bottom: 1px solid #29434b; vertical-align: top; overflow-wrap: anywhere; }
+.notes-content th { color: #c3ebe5; background: #153039; text-align: left; font-weight: 600; }
+.notes-content tr:nth-child(even) td { background: #12262b66; }
+.notes-content td code { white-space: normal; }
+.notes-content .align-left { text-align: left; }
+.notes-content .align-center { text-align: center; }
+.notes-content .align-right { text-align: right; }
 .notes-content blockquote { margin: 30px 1px 9px; padding: 8px 22px 10px; border-left: 2px solid #b581a0; background: linear-gradient(90deg, #674b6424, transparent); color: #d8d3df; }
 .notes-content blockquote p:first-child { font: italic 19px/1.75 Georgia, "Times New Roman", serif; }
 .notes-content blockquote p:last-child:not(:first-child) { color: #9db5bf; font-size: 16px; text-align: right; }
@@ -108,6 +118,8 @@ h2 { margin: 0; font-size: 13px; font-weight: 550; letter-spacing: .01em; }
 #screen { display: block; width: 100%; height: auto; aspect-ratio: 560 / 384; border: 0; background: #010702; image-rendering: pixelated; cursor: text; outline-offset: -4px; }
 #screen:focus-visible { outline: 1px solid #94d97166; }
 #screen.green-screen { filter: grayscale(1) sepia(1) saturate(3.7) hue-rotate(48deg) brightness(1.02); }
+.mobile-keyboard-input { position: absolute; left: 12px; bottom: 12px; width: 2px; height: 2px; margin: 0; padding: 0; border: 0; opacity: .02; resize: none; pointer-events: none; font: 16px monospace; color: transparent; background: transparent; caret-color: transparent; }
+.screen-glass:focus-within { outline: 1px solid #94d97166; outline-offset: -4px; }
 .boot-overlay { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; color: #94d375; font: 11px/1.7 var(--mono); padding: 28px; text-align: center; pointer-events: none; }
 .boot-overlay[hidden], .boot-overlay:empty { display: none; }
 .boot-cursor { height: 13px; width: 7px; flex-shrink: 0; background: #94d375; box-shadow: 0 0 6px #9af16e50; animation: blink 1.2s steps(1) infinite; }
@@ -234,6 +246,12 @@ input[type="range"] { width: 100%; min-width: 40px; height: 15px; padding: 0; ma
 .checkbox-control { display: flex; align-items: center; gap: 7px; width: fit-content; margin-top: 13px; color: #a9c6d2; font-size: 10px; cursor: pointer; }
 .checkbox-control input { width: 12px; height: 12px; margin: 0; accent-color: #84d1da; cursor: pointer; }
 .audio-hint { margin: 7px 0 0; color: #658b9d; font-size: 9px; }
+.elk-count-control { margin-top: 15px; padding-top: 13px; border-top: 1px solid #294756; }
+.elk-count-control > label { display: block; margin-bottom: 7px; color: #a9c6d2; font-size: 11px; }
+.elk-count-entry { display: flex; gap: 8px; align-items: center; }
+.elk-count-entry input { width: 80px; min-width: 0; padding: 8px; border: 1px solid #496c7b; border-radius: 4px; color: #d4e8e4; background: #07151e; font: 16px/1.2 var(--mono); font-variant-numeric: slashed-zero tabular-nums; }
+.elk-count-entry .button { min-height: 37px; }
+.elk-count-control p { margin: 8px 0 0; color: #93aeb9; font-size: 10px; line-height: 1.6; }
 .small-note { margin: 8px 0 0; color: #7b91a2; font-size: 9px; line-height: 1.7; text-align: center; }
 .help-panel { border: 1px solid #294756; border-radius: 4px; background: #0d1b28e8; }
 .help-panel summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; color: #aac6d4; font-size: 11px; list-style: none; cursor: pointer; }

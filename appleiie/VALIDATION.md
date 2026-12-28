@@ -1,5 +1,76 @@
 # Validation record
 
+## Version 0.6.1 — December 28, 2026
+
+This revision changes reference content, general-reader wording, and the visible
+version label; the emulation and input implementations remain unchanged.
+The source notes include the copy-protection summary and cited Parmaster/Jedi
+Hackers history, the paper-based boot/effect schedule with trigger caveats, and
+the disk-loaded Integer BASIC mini-assembler route. The latter was exercised
+on the repaired DOS 3.3 disk: INT, CALL -151, F666G, and `300:LDA #$41` assembled
+`A9 41` at `$0300`. The PR#3/80-column monitor-replacement caveat comes from the
+original Apple IIe Reference Manual.
+
+Passed **10 notes-rendering checks and 11 frontend checks** for this patch.
+The full 0.6.0 native verification record and production-build/device limitations
+below still apply. Historical protection examples are descriptions and links;
+no new protected software images are bundled.
+
+## Version 0.6.0 — December 28, 2026
+
+Passed **167 Node tests and 94 Python tests** (261 total), with the real optional
+Z80 module enabled and no skipped Node tests. Coverage includes mobile input
+transactions, raw control characters, pending-input handling, the exact Elk
+counter command sequence, safe table rendering, notes merging and JSON
+synchronization, example assembly/data-disk generation, static asset copying,
+and existing disk/power/keyboard/audio regressions.
+
+Independent review identified and fixed four mobile input issues before release:
+Down Arrow being normalized into Return, duplicate Return across browser events,
+duplicate noncancelable composition commits, and inconsistent sticky Ctrl reset
+handling. Tests now exercise those specific event sequences. A real focused
+textarea is activated synchronously by a touch-screen tap or Keyboard click;
+it does not request a keyboard during page startup.
+
+All **15 native hardware self-test checks** passed again using the pinned real
+6502, Apple IIe ROM, Disk II and Z80 cores. Fresh power/RAM, preserved disks,
+native paddle timing and shared Apple/button input checks also passed.
+
+Both BASIC quines retain the exact source previously verified in the original
+Applesoft ROM. New original assembly quines passed native execution: the 6502
+prints its complete 4,675-byte source, and CP/M BDOS prints the Z80 program's
+complete 4,508-byte source, after the documented newline normalization. The Z80
+program and HELLO.COM loaded through Disk II Drive 2 from the new original
+Teaching-CPM.po data disk under Microsoft CP/M 2.20B. No vendor OS is shipped.
+The complete 6502 monitor-input file was also typed through the real guest
+keyboard, its bytes checked, and its output verified; DOS BSAVE/BRUN reloaded
+deliberately overwritten code, printed the source, and returned to usable BASIC.
+
+Source-derived Elk count-20 instructions generated three native speaker toggles
+and PCM. Applying the exact count-55/60/70 operand writes to the real DOS
+BE95/BE5A recovery sequence produced respectively 253, 63 and 31 modeled
+step/stop impacts, versus 191 with the original operand. This is a controlled
+source/routine experiment, not an infected-disk boot. No chosen Elk image was
+available here for a full counter-persistence or every-manifestation test.
+The notes and standalone reading guide make this distinction explicit.
+
+A real-notes publishing integration merged the previous release's notes plus a
+local custom section with the expanded notes, retained both exact BASIC
+quines and the final quote, synchronized notes.json, and stayed idempotent on a
+second publish. Parent website files stayed unchanged. This copying test used
+explicitly synthetic bundle fixtures only in a temporary test directory; no
+placeholder runtime is included in the release.
+
+**Remaining local checks:** the full production build was attempted but could
+not fetch GitHub through this environment's certificate/network restrictions;
+npm registry access is also blocked. It was not worked around by disabling TLS.
+The installed Chromium launcher has no browser executable, so actual rendering,
+audio permission behavior and iOS/Android keyboard appearance remain device
+checks. The archive is complete source with original example binaries, not a
+prebuilt emulator bundle. Run `python3 build.py`, preview `site/`, require
+`ok: true` from `core-selftest.html`, and check typing and controls on the
+phone or tablet you intend to use. No live GitHub Pages deployment was changed.
+
 ## Version 0.5.0 — December 26, 2026
 
 Passed **146 Node tests and 76 Python tests** (222 total). The optional native
