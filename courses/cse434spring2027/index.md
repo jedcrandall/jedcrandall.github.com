@@ -22,6 +22,14 @@
 
 # What we'll cover this semester
 
+- Link and physical layers
+    - ARP, STP
+    - Information theory
+    - Backoff protocols
+- Routing protocols and algorithms, network address translation (NAT)
+    - Distance-vector and link-state protocols
+    - NAT
+    - Carrier-grade NAT, network packet processing hardware
 - Application layer protocols and middleware layers
     - The OSI network stack and intro to networking
     - HTTP
@@ -29,33 +37,25 @@
     - TLS
     - Other middleware protocols
     - ICMP
+- Transport layer protocols
+    - UDP, and the basics of checksums, port, etc.
+    - TCP flow control and other features
+    - TCP congestion control (Reno, Tahoe, and CUBIC)
+    - Token bucket filters, traffic shaping and policing
+    - QUIC, DTLS, SCTP, and WebRTC
 - Socket programming and Tor
     - Internet censorship, surveillance, and other information controls
     - Tor
     - Tor hidden services
     - Socket programming
-- Transport layer protocols
-    - UDP, and the basic of checksums, port, etc.
-    - TCP flow control and other features
-    - TCP congestion control (Reno, Tahoe, and CUBIC)
-    - Token bucket filters, traffic shaping and policing
-    - QUIC, DTLS, SCTP, and WebRTC
-- Routing protocols and algorithms, network address translation (NAT)
-    - Distance-vector and link-state protocols
-    - NAT
-    - Carrier-grade NAT, network packet processing hardware
-- Link and physical layers
-    - ARP, STP
-    - Information theory
-    - Backoff protocols
 - Advanced Topics
     - Software Defined Networking
     - Subduction
     - Quantum networks
  
 Tentatively, there will be five projects, and they will be:
-- Set up a Linux virtual machine and take a tour of the OSI stack
-- Write a socket program and demonstrate it over Tor hidden services
-- Use token bucket filters to learn about TCP congestion control
-- Add a local NAT layer and test Netfilter's state machine with conntrack
+- A tour of the OSI stack, looking at ARP, IPv4, IPv6, TCP, HTTP, and DNS
 - Look at an SDR dump of a WiFi network
+- Learn about NAT and test Netfilter's state machine with conntrack
+- Use token bucket filters to learn about TCP congestion control
+- Write a socket program and demonstrate it over Tor hidden services
