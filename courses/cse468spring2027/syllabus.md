@@ -30,12 +30,11 @@ calculator that is approved for the exams is a Casio fx-115ES PLUS.  If I catch
 you with any other calculator out during the exam that will be treated as an
 academic integrity violation. 
 
-There will not be a physical final exam, but you will work on a project
-throughout the semester and a writeup for that project, which will be due
-(online) at the end of the final exam period:
+There will not be a physical final exam, but you will work on projects
+throughout the semester and then a write-up about those projects, which will be
+due (online) at the end of the final exam period:
 
 - TBD
-
 
 ## Office Hours
 
@@ -94,8 +93,9 @@ This is assessed via the exams.  The three exams are each 20% of your grade, for
 - Practical tools and the analysis of digital artifacts.  There will be
   approximately five to nine assignments, equally weighted, that together make
 up 30% of your grade.  This is "homework" and is the only assessed part of your grade which can be turned in late via the 1% policy mentioned below.
-- A semester-long project, that is open ended and self-graded, and worth 10% of
-  your grade.
+- A semester-long series of projects, three of which are each 2% of your grade
+  and a final write-up about them that is 4% of your grade.  These are open
+ended and self-graded, and total to being worth 10% of your grade.
  
 The percentage for your grade is out of 100% (60% exams, 30% digital artifact assignments, 10% project).  Grades are based on the following
 scale for the overall percentage for your final grade: 
@@ -121,7 +121,20 @@ emailing me.  It's just not tenable to adjust any scores in any way.  Grades
 will not be curved in any way, either.
 
 Attendance will not be recorded and will not directly be part of your grade,
-but regular attendance is expected of all students.  
+but regular attendance is expected of all students.  I try to accommodate
+students who get sick with the flu, have car trouble, have to travel for a
+limited amount of time for family emergencies, etc., but I also have to protect
+the University's and yours and my interests against fraudulent enrollment, etc.
+It is expected that every student enrolled in the class plans to attend
+lectures in-person regularly, and that missing class is an exception.  It is
+also expected that you follow the integrity policy (see below) and only submit
+your own work.  Any suspected cases that are exceptional will be reported to
+the Fulton Schools academic integrity office.  E.g., if you're working at a job
+during the scheduled class time and were only planning on attending the exams,
+in my view that's an academic integrity violation and will be reported.  *If* I
+record lectures and make them available, that will only be for exceptional
+cases where students miss a few classes and is not an alternate way to fulfill
+your duties having signed up for an in-person class.
 
 There is no textbook for the course, neither required nor recommended.  All
 materials used for the course lectures and assignments will be widely and
@@ -134,7 +147,7 @@ Everyone is entitled to the following course-specific late policy for every
 homework assignment, but cannot combine it with any other form of absence
 forgiveness (e.g., any of them from below): For every hour that an assignment
 is turned in late, you will lose 1% of the grade.  Note that a little after
-four days late the assignment is worth 0%.  Digital Artifacts assignments are the only homework in this class, so this 1% late policy can't be applied to exams or the final project.
+four days late the assignment is worth 0%.  Digital Artifacts assignments are the only homework in this class, so this 1% late policy can't be applied to exams or the final project summary.  It will be applied to the three projects, though (just to keep things simple in Canvas).
 
 Excused absences for classes will be given without penalty to the grade in the
 case of (1) a university-sanctioned event [ACD
@@ -156,15 +169,37 @@ Canvas at least 1 week in advance.
 
 An excused absence is required to make up an exam.  Retaking an exam is
 different from making it up, to retake an exam you first need to take it.
-Nobody can take the exam on dates and times other than the scheuled exam date
+Nobody can take the exam on dates and times other than the scheduled exam date
 without either a letter of absence from the Office of the Dean of Students or
 prior instructor approval.  Students who take exams in the testing center for
-accomodations have some flexibility in scheduling that as long as it is on the
+accommodations have some flexibility in scheduling that, as long as it is on the
 same day as the rest of the class.
+
+I'll repeat this because it's important: You can't retake an exam unless you
+took it at the scheduled time in the first place (or have a pre-approved or
+University-sanctioned excuse for missing the original exam time).  Making up
+exams is meant for students who travel to conferences, have family emergencies,
+have transportation troubles on the morning of the exam, etc.  It is not meant
+to accommodate students who simply aren't ready and willing to take the exam at
+the scheduled time.  If you are sick (e.g., with the flu), don't come to class
+even if there is an exam.  Message me right away to reschedule the exam instead
+of putting other students in danger of infection.
+
+In general (this is not a promise or binding syllabus statement, just to alleviate potential concerns), the exam questions will be posted well ahead of time and only the numbers/parameters in the questions change.
+
+## Re-taking exams
+
+There will be no partial credit on exam questions.  You either got the correct
+answer and showed all your work, or you didn't.  For each exam, there will be a
+scheduled time to re-take the exam at a later date.  It will be proctored by
+the TA and will be during the normally scheduled class time (but in a different
+location).  You'll need to sign up for it in advance.  Read above, you can't
+re-take an exam you didn't take so make sure you show up for the exam on the
+exam date.
 
 ## Instructor recording of class sessions
 
-Faculty may record class meetings to make an archived recording available to
+Faculty *may* record class meetings to make an archived recording available to
 enrolled students, instructors, or support personnel. Creation of recordings
 for groups beyond these requires consent from students who are recorded.
 
@@ -309,7 +344,7 @@ Homework due dates will be posted in advance in Canvas and announced in class.
 All times will be Mountain Standard Time, i.e., Arizona time.  Late submissions
 will be accepted with a 1% reduction of score per hour, as described above.
 Digital Artifacts assignments are the only homework in this class, so this 1%
-late policy can't be applied to exams, or the final project.
+late policy can't be applied to exams, or the final project summary.  As an artifact of how Canvas works, it does apply to the three project due throughout the semester.
 
 
 ## Academic Integrity
