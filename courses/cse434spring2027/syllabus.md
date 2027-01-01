@@ -15,9 +15,9 @@
 There will be three in-semester exams, all in the regularly scheduled place and
 time:
 
-- Wednesday, February 17th, 2027
-- Wednesday, March 17th, 2027
-- Wednesday, April 14th, 2027
+- Thursday, February 18th, 2027
+- Thursday, March 18th, 2027
+- Thursday, April 15th, 2027
 
 If you miss an exam and have documentation from the Dean of Students, we can
 schedule a makeup.  If you take an exam and don't like your score, you can retake the exam as described below.
